@@ -1,0 +1,13 @@
+{
+  "name": "zsoltkerecsen-agents",
+  "description": "Zsolt's reusable Claude Code agent team",
+  "owner": {
+    "name": "Zsolt Kerecsen"
+  },
+  "plugins": [
+    {
+      "name": "my-agents",
+      "source": "./"
+    }
+  ]
+}

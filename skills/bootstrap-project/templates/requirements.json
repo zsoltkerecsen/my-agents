@@ -1,0 +1,12 @@
+{
+  "$comment": "Maps build-brief requirement ids to the tests that assert them. A requirement counts as covered only if a mapped test asserts it and ran.",
+  "requirements": [
+    {
+      "id": "R1",
+      "title": "Short requirement title",
+      "tests": [
+        "tests/unit/example.test.mjs > example does X"
+      ]
+    }
+  ]
+}
