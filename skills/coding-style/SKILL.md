@@ -38,6 +38,8 @@ Apply these everywhere. The project profile's **Stack conventions** section adds
 - A build must succeed before a change is reported as done.
 
 ## Stack notes (defaults; the project profile can override)
+Longer stack material lives in `references/`: `cpp.md` (C/C++), `data-migrations.md` (schema, migrations, queries), `infra.md` (CI/CD, IaC, containers). Read the one that matches the change.
+
 - **Web (JS/React)**: modern ES modules, function components and hooks, 2-space indent; plain JS unless the profile says TypeScript; no CSS framework, state library or router library unless the profile adds one.
 - **Firebase**: rules are the security boundary; `get` and `list` are separate decisions; batches max 500 writes (chunk at 450).
 - **Apple (Swift/SwiftUI/SwiftData)**: no heavy work in `body`; `@Query` with predicates; SwiftData model changes need default values for new properties so stores migrate; secrets only in the Keychain.

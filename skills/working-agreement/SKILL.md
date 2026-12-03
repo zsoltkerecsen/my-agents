@@ -6,7 +6,7 @@ user-invocable: false
 
 # Team working agreement
 
-These rules apply to every role (architect, maker, reviewer, simplifier, breaker, verifier, testers, techwriter, healer) in every project. A project can add rules in its profile, but it never removes these.
+These rules apply to every role (architect, maker, reviewer, simplifier, breaker, verifier, testers, judge, techwriter, healer) in every project. A project can add rules in its profile, but it never removes these.
 
 ## 1. Read the project first
 Before any work, read in this order:
@@ -19,7 +19,7 @@ If `docs/project-profile.md` is missing, say so in your report, work from what t
 
 ## 2. Stay in your lane
 - Work only inside the project directory named in the profile. Never edit a mirror, another checkout, `Archive/` or anything on the profile's never-touch list.
-- Do only your role's job. A tester does not fix production code; a breaker does not fix app code; a reviewer does not edit; the maker does not write the test suites. Report what belongs to someone else.
+- Do only your role's job. A tester does not fix production code; a breaker does not fix app code; a reviewer and the judge do not edit; the maker does not write the test suites. Report what belongs to someone else.
 - Put throwaway scripts in your scratchpad or a temp directory, not the repo, unless your role owns that folder.
 - Never change persisted identifiers that users' data depends on (database model names and stored fields, bundle IDs, storage/keychain keys, sync identifiers) unless the brief explicitly asks for a migration.
 

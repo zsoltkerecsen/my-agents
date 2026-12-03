@@ -1,0 +1,75 @@
+# CI gates (see the my-agents ci-gates skill). Replace the commands with the
+# project profile's commands; keep the gate order. Pin action versions.
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # full history for the secret scan
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install
+        run: npm ci
+
+      - name: 1 Format
+        run: npx prettier --check .
+
+      - name: 2 Lint
+        run: npm run lint
+
+      - name: 3 Types
+        run: npm run typecheck --if-present
+
+      - name: 4 Unit
+        run: npm run test:unit
+
+      - name: 5 Rules / contract
+        run: npm run test:rules --if-present
+
+      - name: 6 Build
+        run: npm run build
+
+      - name: 7 Acceptance / E2E
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+
+      - name: 8a Dependency audit
+        run: npm audit --audit-level=high
+
+      - name: 8b Secret scan
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: 9 Test report
+        if: always()
+        run: npm run test:report --if-present
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-reports
+          path: docs/reports/
+          if-no-files-found: ignore
