@@ -1,6 +1,6 @@
 ---
 name: run-cycle
-description: Orchestrator playbook - runs one full build/fix cycle with the agent team (architect → maker → reviewer + breaker → maker fixes → verifier → techwriter → healer), logging every step. Use when the owner asks to build a feature or version, or to run the team.
+description: Orchestrator playbook - runs one full build/fix cycle with the agent team (architect → acceptance tests (red) → maker → CI gates → reviewer + breaker → maker fixes, max 3 rounds → verifier → judge → techwriter → healer), logging every step. Use when the owner asks to build a feature or version, or to run the team.
 disable-model-invocation: true
 argument-hint: "[what to build or fix]"
 ---
@@ -18,11 +18,16 @@ Task for this cycle: $ARGUMENTS
 
 ## 1. Brief and contract (architect)
 Launch `my-agents:architect` with the owner's request. It updates `docs/build-brief.md` (a new versioned section, "owner-approved" only after the owner confirms) and `docs/core-api.md`.
+Every requirement in scope is a vertical slice with a check (`acceptance-first`). A requirement without a check goes back to the owner, not to the maker.
 If the request is ambiguous or expensive to redo, show the owner the brief summary and wait for approval before step 2.
+
+## 1b. Acceptance tests first (red)
+Launch `my-agents:functional-tester` (or `my-agents:verifier` when the project has no split testers) with the brief section and `core-api.md`: one acceptance test per user-facing requirement, through the real entry point, mapped in `tests/requirements.json`. Confirm they run **red** for the right reason before the maker starts. The maker does not edit them.
 
 ## 2. Build (maker)
 Launch `my-agents:maker`. For large work, split it into a backend/core maker and a frontend maker. **Core first or in parallel only when the contract is already written**; the frontend maker builds only against `core-api.md`.
 Keep the maker's **Tests needing update** list for step 5.
+Then run the CI gates (`ci-gates`) on the branch. Red gates go straight back to the maker; agent review starts only on green.
 
 ## 3. Check (in parallel)
 - `my-agents:reviewer`: reads and reports (no edits).
@@ -31,9 +36,13 @@ Keep the maker's **Tests needing update** list for step 5.
 
 ## 4. Fix (maker)
 Give the maker all must-fix and should-fix findings (nits when cheap). Repeat steps 3-4 until there are no open must-fix or critical/high findings, or the owner accepts the risk in writing (record it in the profile's accepted-risks list).
+**Round limit**: at most 3 fix rounds (the profile can change the number). If findings are still open after the last round, stop and give the owner the open list; do not start a fourth round on your own.
 
 ## 5. Verify
 Launch `my-agents:verifier` (or the unit / functional / regression testers the profile lists), passing the maker's **Tests needing update** list. Require the full report command from the profile.
+
+## 5b. Judge
+Launch `my-agents:judge` with the brief section, the requirement ids in scope and the report paths. Do **not** pass the maker's report. REJECTED goes back to step 4 (it counts as a round); OWNER DECISION goes to the owner. Only an ACCEPTED cycle continues.
 
 ## 6. Document
 When user-visible behaviour changed, launch `my-agents:techwriter` (user docs, changelog, release notes).
@@ -43,9 +52,9 @@ Launch `my-agents:healer` at the end of every cycle. Give it your own lessons as
 
 ## 8. Close
 - Fill in the `pending` token and runtime columns in `AGENT_LOG.md` from the runtime figures of each agent (see `agent-log`).
-- Smoke check: build plus the fastest test suite.
+- Smoke check: build plus the fastest test suite. CI must be green on the final commit.
 - Commit with a message naming the version and the agents run; push only when the owner asked for it or the profile says so.
-- Tell the owner: what was built, test counts, open findings and accepted risks, the healer's proposed changes, and the "Promote to my-agents" candidates.
+- Tell the owner: what was built, the judge's verdict, test counts, open findings and accepted risks, the healer's proposed changes, and the "Promote to my-agents" candidates.
 
 ## Coordination rules (learned)
 - Give each agent everything it needs in its prompt: the task, the files, the previous report path, the ports, and the log path. Agents do not see this conversation.

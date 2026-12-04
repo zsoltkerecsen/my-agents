@@ -49,9 +49,11 @@ Every agent reads this file first. It holds the project's facts and the project-
 | simulator name (Apple) | `<"Project Tests">` |
 
 ## Roles for this project
-On: <architect, maker, reviewer, breaker, verifier, techwriter, healer>
+On: <architect, maker, reviewer, breaker, verifier, judge, techwriter, healer>
 Off: <simplifier, unit-tester, functional-tester, regression-tester>
 Notes: <for example "split the maker into core and frontend for large versions">
+Fix round limit: <3>
+CI gates not applicable: <gate → reason, or none>
 
 ## Privacy and data
 - Personal or health data stored: <what, where>
@@ -81,6 +83,9 @@ The healer maintains this section. One rule per line, with its evidence in brack
 - Standing attack classes for this project: 
 
 ### verifier / testers
+- 
+
+### judge
 - 
 
 ### techwriter

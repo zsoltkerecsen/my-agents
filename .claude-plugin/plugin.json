@@ -1,8 +1,8 @@
 {
   "name": "my-agents",
   "displayName": "My Agents – reusable dev team",
-  "description": "Zsolt's reusable agent team: architect, maker, reviewer, simplifier, breaker, verifier, unit/functional/regression testers, techwriter and healer, with shared skills for coding style, contract-first work, security, testing, logging and self-improvement.",
-  "version": "1.0.1",
+  "description": "Zsolt's reusable agent team: architect, maker, reviewer, simplifier, breaker, verifier, unit/functional/regression testers, judge, techwriter and healer, with shared skills for coding style, contract-first and acceptance-first work, CI gates, security, testing, logging and self-improvement.",
+  "version": "2.0.0",
   "author": { "name": "Zsolt Kerecsen" },
   "homepage": "https://github.com/zsoltkerecsen/my-agents",
   "repository": "https://github.com/zsoltkerecsen/my-agents"

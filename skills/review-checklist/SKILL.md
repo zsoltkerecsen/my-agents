@@ -13,7 +13,7 @@ Review the files you were given. If none were given, review what changed: `git s
 1. **Bugs and races**: realtime listeners, batched or multi-step writes, stale state, double submits, tasks outliving screens, off-by-one, null/empty handling.
 2. **Security**: every class in the `security-checklist` skill, and the stack reference that applies. Say which classes you checked.
 3. **Efficiency**: work repeated on each render or request (sorting, filtering, formatting, creating formatters or calendars in loops), unneeded listeners or reads, fetching everything to filter in memory, bundle size, database read cost.
-4. **Contract drift**: every write or request in the client matches `docs/core-api.md`; every contract is enforced server-side; signatures match.
+4. **Contract drift and wiring**: every write or request in the client matches `docs/core-api.md`; every contract is enforced server-side; signatures match. Check both directions: every UI action that should reach the backend actually calls it, and every contract entry has a caller or is marked server-only.
 5. **Brief drift**: behaviour differs from `docs/build-brief.md`.
 6. **Conventions**: `coding-style` and the profile's stack conventions; consistent use of the project's shared helpers.
 7. **Dead code and leftovers**: unused types, functions, exports, files, assets, strings, dependencies; commented-out code; stale TODOs; debug prints; comments that no longer match. Confirm with a project-wide search; code used only by tests is still used.

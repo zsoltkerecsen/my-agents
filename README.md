@@ -18,7 +18,7 @@ To develop the plugin locally without installing it: `claude --plugin-dir ./my-a
 ## Use in a project
 
 1. `/my-agents:bootstrap-project <what the project is>` creates `docs/project-profile.md`, `docs/build-brief.md`, `docs/core-api.md`, `AGENT_LOG.md`, `docs/reports/` and a short `CLAUDE.md` pointer, and picks the roles.
-2. `/my-agents:run-cycle <feature or version>` runs the team: architect → maker → reviewer + breaker → maker fixes → verifier → techwriter → healer.
+2. `/my-agents:run-cycle <feature or version>` runs the team: architect → acceptance tests (red) → maker → CI gates → reviewer + breaker → maker fixes (max 3 rounds) → verifier → judge → techwriter → healer.
 3. Call a single role directly: `@agent-my-agents:breaker attack the new invite flow`.
 
 ## The team
@@ -34,6 +34,7 @@ To develop the plugin locally without installing it: `claude --plugin-dir ./my-a
 | `unit-tester` | Unit tests for pure logic (split-testing projects) | Only tests |
 | `functional-tester` | Service flows and UI/E2E journeys | Only tests |
 | `regression-tester` | One pinned test per fixed bug; build matrix | Only tests |
+| `judge` | Independent, read-only acceptance verdict per requirement from real evidence, never the maker's account | No |
 | `techwriter` | README, manuals, quick guides, changelog | Docs only |
 | `healer` | Learns from the cycle; adds evidence-cited rules; proposes promotions to this repo | Profile and memories |
 
@@ -44,8 +45,10 @@ The **orchestrator** is the main session itself, driven by the `run-cycle` skill
 | Skill | What it holds | Loaded by |
 |---|---|---|
 | `working-agreement` | Read the profile first, stay in your lane, honesty about runs, report format, logging, learning, safety | every agent |
-| `coding-style` | Minimal, stable, secure, fast; pure logic separate; no dead code; stack notes | architect, maker, reviewer, simplifier |
-| `contract-first` | `core-api.md` as single source; doc → rules → UI → tests; "Tests needing update" | architect, maker, reviewer, verifier |
+| `coding-style` | Minimal, stable, secure, fast; pure logic separate; no dead code; stack notes, plus `references/` for C++, data migrations and infrastructure | architect, maker, reviewer, simplifier |
+| `contract-first` | `core-api.md` as single source; doc → rules → UI → tests; "Tests needing update" | architect, maker, reviewer, verifier, judge |
+| `acceptance-first` | Vertical slices; every requirement has a check; red end-to-end acceptance tests before the code; done means green | architect, maker, verifier, functional-tester, judge |
+| `ci-gates` | Deterministic gates on every PR, gate order, branch protection, GitHub Actions template | judge, bootstrap, healer |
 | `security-checklist` | 14 standing attack classes + `references/firebase-web.md`, `references/apple-swift.md` | architect, maker, reviewer, breaker |
 | `testing-standards` | Test pyramid, determinism, known-issue markers, ports, traceability and coverage report | breaker, verifier, testers |
 | `review-checklist` | What a review checks; must-fix / should-fix / nit | reviewer, simplifier |
@@ -80,7 +83,7 @@ Rules for the loop: every rule cites evidence; security, testing and honesty rul
 ```
 .claude-plugin/plugin.json        manifest (bump version on each release)
 .claude-plugin/marketplace.json   makes this repo installable as a marketplace
-agents/                           the 11 roles
+agents/                           the 12 roles
 skills/                           the shared brain + templates
 lessons/inbox.md                  lessons waiting for more evidence
 sources/                          the original project-specific agents this team was distilled from

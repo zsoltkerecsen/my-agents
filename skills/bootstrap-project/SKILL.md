@@ -18,9 +18,9 @@ Default by project type; the owner can change it:
 
 | Project type | Roles |
 |---|---|
-| Small web or Firebase app | architect, maker, reviewer, breaker, verifier, techwriter, healer |
-| Native mobile app | architect, maker, reviewer, simplifier, breaker, unit-tester, functional-tester, regression-tester, healer |
-| Library or CLI | maker, reviewer, simplifier, verifier, healer |
+| Small web or Firebase app | architect, maker, reviewer, breaker, verifier, judge, techwriter, healer |
+| Native mobile app | architect, maker, reviewer, simplifier, breaker, unit-tester, functional-tester, regression-tester, judge, healer |
+| Library or CLI | maker, reviewer, simplifier, verifier, judge, healer |
 | Prototype or spike | maker, verifier (light), healer |
 
 ## 3. Create the files from templates
@@ -30,6 +30,7 @@ Copy and fill these, removing sections that do not apply:
 - `${CLAUDE_SKILL_DIR}/templates/core-api.md` → `docs/core-api.md`.
 - `${CLAUDE_SKILL_DIR}/templates/AGENT_LOG.md` → `AGENT_LOG.md`.
 - `${CLAUDE_SKILL_DIR}/templates/requirements.json` → `tests/requirements.json` (only when the verifier role is on).
+- `${CLAUDE_SKILL_DIR}/../ci-gates/templates/ci.yml` → `.github/workflows/ci.yml` when the project is on GitHub and has no CI yet; replace the commands with the profile's and keep the gate order (`ci-gates`). Tell the owner to turn on branch protection with the gates required.
 - Create `docs/reports/` with a `.gitkeep`.
 - Append `${CLAUDE_SKILL_DIR}/templates/CLAUDE.snippet.md` to the project's `CLAUDE.md` (create it if missing). It is short on purpose: it points to the profile.
 
