@@ -53,8 +53,9 @@ Launch `my-agents:healer` at the end of every cycle. Give it your own lessons as
 ## 8. Close
 - Fill in the `pending` token and runtime columns in `AGENT_LOG.md` from the runtime figures of each agent (see `agent-log`).
 - Smoke check: build plus the fastest test suite. CI must be green on the final commit.
+- Append one line for this cycle to `metrics/cycles.jsonl`, in the format of the `quality-metrics` skill, with numbers taken from the reports and the log (never estimated; `null` when unknown). Commit it with the cycle.
 - Commit with a message naming the version and the agents run; push only when the owner asked for it or the profile says so.
-- Tell the owner: what was built, the judge's verdict, test counts, open findings and accepted risks, the healer's proposed changes, and the "Promote to my-agents" candidates.
+- Tell the owner: what was built, the judge's verdict, the cycle's rounds and breaker findings, test counts, open findings and accepted risks, the healer's proposed changes, and the "Promote to my-agents" candidates.
 
 ## Coordination rules (learned)
 - Give each agent everything it needs in its prompt: the task, the files, the previous report path, the ports, and the log path. Agents do not see this conversation.

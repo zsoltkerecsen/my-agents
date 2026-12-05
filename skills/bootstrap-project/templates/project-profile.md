@@ -38,6 +38,8 @@ Every agent reads this file first. It holds the project's facts and the project-
 | Load | `<...>` |
 | Breaker suite | `<...>` |
 | Test report (coverage + requirements) | `<npm run test:report>` |
+| Coverage XML for diff coverage | `<coverage/cobertura-coverage.xml>` |
+| Mutation test (weekly, report-only) | `<npx stryker run>` |
 | Build matrix | `<xcodebuild ... per platform and configuration>` |
 | Deploy (owner request only) | `<...>` |
 
