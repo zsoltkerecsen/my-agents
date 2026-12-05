@@ -14,7 +14,8 @@ Agents can be talked into a pass; a script cannot. Anything a script can decide 
 | 1 | Format | prettier, swift-format, clang-format, black |
 | 2 | Lint | eslint, swiftlint, clang-tidy, ruff, actionlint, hadolint |
 | 3 | Types | tsc --noEmit, mypy, compiler with warnings as errors |
-| 4 | Unit | the profile's unit command |
+| 4 | Unit | the profile's unit command, writing Cobertura coverage XML |
+| 4b | Diff coverage | `diff-cover`, fails under 80% of changed lines covered (`quality-metrics`) |
 | 5 | Rules / contract | allow and deny paths; client generated or checked against the contract |
 | 6 | Build | every platform and configuration in the profile's build matrix |
 | 7 | Acceptance / E2E | the acceptance tests from `acceptance-first` |

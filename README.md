@@ -49,6 +49,7 @@ The **orchestrator** is the main session itself, driven by the `run-cycle` skill
 | `contract-first` | `core-api.md` as single source; doc → rules → UI → tests; "Tests needing update" | architect, maker, reviewer, verifier, judge |
 | `acceptance-first` | Vertical slices; every requirement has a check; red end-to-end acceptance tests before the code; done means green | architect, maker, verifier, functional-tester, judge |
 | `ci-gates` | Deterministic gates on every PR, gate order, branch protection, GitHub Actions template | judge, bootstrap, healer |
+| `quality-metrics` | What is measured and where: diff coverage gate, `metrics/cycles.jsonl` per cycle, escaped-defect issues, CI health, mutation score; weekly dashboard on GitHub Pages | run-cycle, bootstrap, healer |
 | `security-checklist` | 14 standing attack classes + `references/firebase-web.md`, `references/apple-swift.md` | architect, maker, reviewer, breaker |
 | `testing-standards` | Test pyramid, determinism, known-issue markers, ports, traceability and coverage report | breaker, verifier, testers |
 | `review-checklist` | What a review checks; must-fix / should-fix / nit | reviewer, simplifier |

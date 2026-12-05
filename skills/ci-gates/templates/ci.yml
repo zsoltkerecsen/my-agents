@@ -40,8 +40,20 @@ jobs:
       - name: 3 Types
         run: npm run typecheck --if-present
 
-      - name: 4 Unit
-        run: npm run test:unit
+      - name: 4 Unit (with Cobertura coverage)
+        run: npm run test:unit -- --coverage --coverageReporters=cobertura
+
+      - name: 4b Diff coverage (gate, see quality-metrics)
+        if: github.event_name == 'pull_request'
+        run: |
+          pip install --quiet diff-cover==9.2.0
+          git fetch --quiet origin "${{ github.base_ref }}"
+          mkdir -p docs/reports
+          diff-cover coverage/cobertura-coverage.xml \
+            --compare-branch="origin/${{ github.base_ref }}" \
+            --fail-under=80 \
+            --markdown-report docs/reports/diff-coverage.md
+          cat docs/reports/diff-coverage.md >> "$GITHUB_STEP_SUMMARY"
 
       - name: 5 Rules / contract
         run: npm run test:rules --if-present
