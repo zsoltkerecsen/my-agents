@@ -9,6 +9,7 @@ description: The healer's method for improving the agent team after a cycle - ga
 - `AGENT_LOG.md`: failures, retries, long runs, `n/a` figures, repeated fix rounds.
 - `docs/reports/*.md`: findings that a checklist would have prevented; issues found late; "not re-checked" items.
 - The orchestrator's lessons passed in your prompt.
+- `docs/reports/quality/report.md` or the dashboard's `summary.json` when present, and every GitHub issue labelled `escaped` since the last cycle: an escaped defect is the strongest evidence there is. For each one, name the gate, test or checklist item that would have caught it (`quality-metrics`).
 - Agent memories: `~/.claude/agent-memory/*/MEMORY.md` (user scope) and `.claude/agent-memory/*/MEMORY.md` (project scope), when they exist.
 - The current rules: `docs/project-profile.md` (**Project rules for agents**) and the plugin's agent and skill files (read-only; find them under `${CLAUDE_PLUGIN_ROOT}` or the installed plugin cache).
 

@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.1.0 – 2026-12-05
+New skill (minor): quality metrics, so quality can be shown as data.
+
+Evidence: the owner asked for concrete, showable measurements of output quality, at code, process and production level [owner request 2026-12-05]; until now the team logged runs in `AGENT_LOG.md` but nothing turned them into rates or trends, and no record linked a production bug to the PR and cycle that caused it.
+
+- New skill `quality-metrics`: metric definitions with formulas, sources and default targets (escaped defect rate, change failure rate, time to restore, first-pass acceptance, mean fix rounds, escalation rate, test-weakening attempts, requirement proof, breaker yield, cost per cycle, CI health, diff coverage, mutation score), all broken down by plugin version.
+- `scripts/quality_report.py` (standard library only) builds `index.html`, `report.md` and `summary.json` from `metrics/cycles.jsonl`, the GitHub API and an optional mutation score; `--sample` previews it with clearly marked synthetic data.
+- Templates: `quality-report.yml` (weekly workflow publishing the dashboard to GitHub Pages), `escaped-defect.yml` (issue form with the `escaped` label, the causing PR and the gate that missed it), `quality-targets.json`.
+- `ci-gates`: unit tests write Cobertura coverage, and a new diff-coverage gate (4b) fails under 80% of changed lines.
+- `run-cycle`: step 8 appends the cycle's record to `metrics/cycles.jsonl` from the reports, never estimated.
+- `bootstrap-project`: creates the metrics file, targets, workflow, issue form and label. Profile template: coverage XML and mutation commands.
+- `heal`: reads the quality report and every escaped defect as evidence.
+
 ## 2.0.0 – 2026-12-03
 Workflow change (major): acceptance tests come first, CI gates run before agent review, fix rounds are capped, and an independent judge gives the final verdict.
 
