@@ -51,7 +51,7 @@ When user-visible behaviour changed, launch `my-agents:techwriter` (user docs, c
 Launch `my-agents:healer` at the end of every cycle. Give it your own lessons as orchestrator (what went wrong in coordination).
 
 ## 8. Close
-- Fill in the `pending` token and runtime columns in `AGENT_LOG.md` from the runtime figures of each agent (see `agent-log`).
+- Fill in the `pending` token and runtime columns in `AGENT_LOG.md` from the **per-run** runtime figures of each agent — one agent's own usage per row, never the session-wide running total (see `agent-log`). Each row also carries the model the run used.
 - Smoke check: build plus the fastest test suite. CI must be green on the final commit.
 - Append one line for this cycle to `metrics/cycles.jsonl`, in the format of the `quality-metrics` skill, with numbers taken from the reports and the log (never estimated; `null` when unknown). Commit it with the cycle.
 - Commit with a message naming the version and the agents run; push only when the owner asked for it or the profile says so.
