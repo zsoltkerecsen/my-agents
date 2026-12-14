@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.2.0 – 2026-12-14
+Logger upgrade (minor): per-run only (no more cumulative main-session totals), developer+agent identifier, and the model each run used.
+
+Evidence: owner report 2026-12-14 that homefinancial's `agents_log.md` rows had been written with cumulative main-thread totals rather than each subagent's own usage, and that an earlier request for this change had not reached the repo.
+
+- `agent-log` skill: a row is **one run's own work**, never a session-wide cumulative figure. The main session fills `pending` from the per-subagent-run `usage` on the Agent/Task tool result, never from the running session total. Explicit don't-do for "read the session-wide running token count and write that".
+- New `Agent` column format: `<developer>/<agent-type>`, e.g. `zsolt/maker`, `zsolt/main-session`. Developer slug comes from the profile; agent-type stays stable across projects.
+- New `Model` column between `Agent` and `Task`: the exact model ID the run used (e.g. `claude-opus-4-7`), with `<configured> → <served>` when a fallback happened; `get_session` named as the lookup for the current and last-served model.
+- `bootstrap-project`: interviews for the developer slug and the default model; template `AGENT_LOG.md` carries the new columns and the per-run-only rule in the header; template `project-profile.md` gains a `Team` block for the developer slug and the default model.
+- `run-cycle` step 8 reworded: per-run figures, never cumulative; each row carries the model used.
+
 ## 2.1.0 – 2026-12-05
 New skill (minor): quality metrics, so quality can be shown as data.
 

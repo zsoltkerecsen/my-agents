@@ -11,7 +11,7 @@ Project: $ARGUMENTS
 
 ## 1. Learn the project
 - If code exists: read the README, the package or build files, the folder layout, existing tests, CI files and any `.claude/agents/` (old project-specific agents are evidence: carry their project facts into the profile).
-- Ask the owner only what you cannot find out yourself (one round, AskUserQuestion when available): the product goal, users, stack, languages (UI, docs, log), platforms, deployment target, privacy constraints, and which roles they want.
+- Ask the owner only what you cannot find out yourself (one round, AskUserQuestion when available): the product goal, users, stack, languages (UI, docs, log), platforms, deployment target, privacy constraints, which roles they want, their **developer slug** for the agent log identifier (lowercase, no spaces, e.g. `zsolt`), and the **default model** the orchestrator should spawn subagents on (e.g. `claude-opus-4-7`).
 
 ## 2. Choose the roles
 Default by project type; the owner can change it:

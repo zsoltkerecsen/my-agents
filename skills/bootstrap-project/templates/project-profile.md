@@ -2,6 +2,10 @@
 
 Every agent reads this file first. It holds the project's facts and the project-specific rules for agents. The generic rules live in the my-agents plugin; rules here win when they conflict, except for honesty and safety.
 
+## Team
+- Developer: `<slug>` (lowercase, no spaces; used as the first half of the `<developer>/<agent-type>` identifier in `AGENT_LOG.md`, e.g. `zsolt`)
+- Default model for agents: `<claude-opus-4-7 / claude-sonnet-5-5 / ...>` (the model the orchestrator spawns subagents on unless it overrides per-call; recorded in the log's `Model` column)
+
 ## Product
 - What it is: <one paragraph>
 - Users: <who, and in what situation>

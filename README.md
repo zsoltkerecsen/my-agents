@@ -53,7 +53,7 @@ The **orchestrator** is the main session itself, driven by the `run-cycle` skill
 | `security-checklist` | 14 standing attack classes + `references/firebase-web.md`, `references/apple-swift.md` | architect, maker, reviewer, breaker |
 | `testing-standards` | Test pyramid, determinism, known-issue markers, ports, traceability and coverage report | breaker, verifier, testers |
 | `review-checklist` | What a review checks; must-fix / should-fix / nit | reviewer, simplifier |
-| `agent-log` | `AGENT_LOG.md` format, appending safely, `pending` tokens | everyone, by the working agreement |
+| `agent-log` | `AGENT_LOG.md` format, appending safely, `pending` tokens, per-run only (never cumulative), `<developer>/<agent-type>` identifier, model column | everyone, by the working agreement |
 | `run-cycle` | Orchestrator playbook (`/my-agents:run-cycle`) | you |
 | `bootstrap-project` | Project setup and templates (`/my-agents:bootstrap-project`) | you |
 | `heal` | The healer's method | healer |
